@@ -1,50 +1,34 @@
-import axios from 'axios';
-import { useEffect,useState } from 'react';
-import { Header } from '../component/Header';
-import './HomePage.css';
-import CheckmarkIcon from '../assets/images/icons/checkmark.png';
-import {formatMoney} from '../utils/money.js';
-export function HomePage({cart}){
-  const [products,setProducts] =useState([]);
-  useEffect(()=>{
-      axios.get('/api/products').then((response)=>{
-        setProducts(response.data);
-      });
-  },[]);
-
-  return (
-    <>
-      <title>Ecommerce Project</title>
-      /* <link rel="icon" type="image/svg+xml" href="home-favicon.png" /> */
-      <Header cart={cart}/>
-      <div className="home-page">
+import { formatMoney } from "../../utils/money";
+import CheckmarkIcon from '../../assets/images/icons/checkmark.png';
+export function ProductsGrid({products}){
+    return(
         <div className="products-grid">
-          {products.map((product)=>{
+            {products.map((product)=>{
             return(
-              <div key={product.id} className="product-container">
+                <div key={product.id} className="product-container">
                 <div className="product-image-container">
-                  <img className="product-image"
+                    <img className="product-image"
                 src={product.image} />
                 </div>
 
                 <div className="product-name limit-text-to-2-lines">
-                  {product.name}
+                    {product.name}
                 </div>
 
                 <div className="product-rating-container">
-                  <img className="product-rating-stars"
+                    <img className="product-rating-stars"
                     src={`images/ratings/rating-${product.rating.stars*10}.png`} />
-                  <div className="product-rating-count link-primary">
+                    <div className="product-rating-count link-primary">
                     {product.rating.count}
-                  </div>
+                    </div>
                 </div>
 
                 <div className="product-price">
-                  {formatMoney(product.priceCents)}
+                    {formatMoney(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">
-                  <select>
+                    <select>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -55,24 +39,22 @@ export function HomePage({cart}){
                     <option value="8">8</option>
                     <option value="9">9</option>
                     <option value="10">10</option>
-                  </select>
+                    </select>
                 </div>
 
                 <div className="product-spacer"></div>
 
                 <div className="added-to-cart">
-                  <img src={CheckmarkIcon} />
-                  Added
+                    <img src={CheckmarkIcon} />
+                    Added
                 </div>
 
                 <button className="add-to-cart-button button-primary">
-                  Add to Cart
+                    Add to Cart
                 </button>
-              </div>
+                </div>
             )
-          })}
+            })}
         </div>
-      </div>
-    </>
-  );
+    );
 }
