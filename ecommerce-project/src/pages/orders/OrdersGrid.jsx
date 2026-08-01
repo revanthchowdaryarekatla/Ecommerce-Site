@@ -3,7 +3,8 @@ import { formatMoney } from "../../utils/money";
 import BuyAgainIcon from "../../assets/images/icons/buy-again.png"
 import { Fragment } from "react";
 import { Link } from 'react-router';
-export function OrdersGrid({orders}){
+import axios from "axios";
+export function OrdersGrid({orders,loadCart}){
     return (
         <div className="orders-grid">
           {orders.map((order)=>{
@@ -30,6 +31,13 @@ export function OrdersGrid({orders}){
 
                   <div className="order-details-grid">
                     {order.products.map((orderProduct)=>{
+                      const addToCart=async ()=>{
+                        await axios.post('/api/cart-items',{
+                          productId:orderProduct.product.id,
+                          quantity:1
+                        });
+                        await loadCart();
+                      }
                       return(
                         <Fragment key={orderProduct.product.id}>
                           <div className="product-image-container">
@@ -48,7 +56,7 @@ export function OrdersGrid({orders}){
                             </div>
                             <button className="buy-again-button button-primary">
                               <img className="buy-again-icon" src={BuyAgainIcon} />
-                              <span className="buy-again-message">Add to Cart</span>
+                              <span className="buy-again-message" onClick={addToCart}>Add to Cart</span>
                             </button>
                           </div>
 
