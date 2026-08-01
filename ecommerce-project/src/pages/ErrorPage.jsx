@@ -1,11 +1,11 @@
 import { Header } from '../component/Header';
 import './ErrorPage.css';
-export function ErrorPage(){
+export function ErrorPage({cart}){
   return (
     <>
       <title>404 Page Not Found</title>
       <link rel="icon" type="image/svg+xml" href="Error-icon.webp" />
-      <Header />
+      <Header cart={cart}/>
       <div className="not-found-message">
         Page not found
       </div>
