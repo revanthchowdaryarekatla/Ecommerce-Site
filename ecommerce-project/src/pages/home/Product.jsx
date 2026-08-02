@@ -23,7 +23,8 @@ export function Product({product,loadCart}){
     }
     const [quantity,setQuantity]=useState(1); 
     return(
-        <div className="product-container">
+        <div data-testid="product-container"
+        className="product-container">
             <div className="product-image-container">
                 <img className="product-image"
                 data-testid='product-image'
